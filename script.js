@@ -16,7 +16,43 @@ btn.addEventListener("click", function() {
 });
 
 	promise.then(function(res){
-		op.innerText=res;
+		op.innerText=`Result: ${res}`;
+		let f= res*2;
+		return new Promise(function (resolve, rejected) {
+			setTimeout(function(){
+				resolve(f);
+			},2000)
+		}).then (function(res){
+			op.innerText=`Result: ${res}`;
+			let f=res-3;
+
+			return new Promise(function (resolve, rejected) {
+			setTimeout(function(){
+				resolve(f);
+			},1000)
+		}).then (function(res){
+				
+				op.innerText=`Result: ${res}`;
+				let f= res/2;
+				return new Promise(function (resolve, rejected) {
+			setTimeout(function(){
+				resolve(f);
+			},1000)
+		}).then(function(res){
+					op.innerText=`Result: ${res}`;
+					let f=res+10;
+					return new Promise(function (resolve, rejected) {
+			setTimeout(function(){
+				resolve(f);
+			},1000)
+		}).then (function(res){
+						op.innerText=`Final Result: ${res}`;
+		})
+		})
+				
+		})
+			
+		})
 	})
 
 	
